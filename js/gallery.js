@@ -98,11 +98,12 @@ function onGalleryItemClick(event) {
 
   event.preventDefault();
 
-  const largeImageURL = event.target.dataset.source;
-
-  if (!largeImageURL) {
+  const imageElement = isGalleryLink.querySelector(".gallery-image");
+  if (!imageElement) {
     return;
   }
+
+  const largeImageURL = imageElement.dataset.source;
 
   const instance = basicLightbox.create(
     `<img src="${largeImageURL}" width="1112" height="640">`,
